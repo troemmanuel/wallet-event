@@ -54,7 +54,7 @@ func (w *Wallet) Credit(amount int64) error {
 }
 
 func (w *Wallet) Debit(amount int64) error {
-	if amount > 0 {
+	if amount < 0 {
 		return ErrInvalidAmount
 	}
 
@@ -62,7 +62,7 @@ func (w *Wallet) Debit(amount int64) error {
 		return ErrWalletNotActive
 	}
 
-	if w.Balance < 0 {
+	if w.Balance < amount {
 		return ErrInsufficientFound
 	}
 	w.Balance -= amount
